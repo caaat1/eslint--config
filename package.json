@@ -25,10 +25,14 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "exports": {
-    ".": "./src/index.mjs"
+    ".": {
+      "types": "./types/index.d.mts",
+      "default": "./src/index.mjs"
+    }
   },
   "files": [
     "src",
+    "types",
     "!src/**/*.test.mjs",
     "!src/plugin/fixture"
   ],
@@ -50,7 +54,9 @@
   "scripts": {
     "lint": "eslint --cache --cache-location .eslintcache --max-warnings 0 .",
     "test": "node --test \"src/**/*.test.mjs\"",
-    "type-check": "tsc -p jsconfig.json"
+    "type-check": "tsc -p jsconfig.json",
+    "types": "tsc -p tsconfig.types.json",
+    "types:check": "npm run types && git diff --exit-code -- types"
   },
   "type": "module",
   "version": "0.1.0"

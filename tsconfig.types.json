@@ -1,0 +1,18 @@
+{
+  // The package's declarations, generated from the JSDoc types into types/
+  // by `npm run types`, so a consumer's TypeScript sees the API typed. They
+  // are committed, so that installing the package runs no script (npm 11
+  // asks every consumer to approve install scripts); `npm run types:check`
+  // regenerates them and fails if they differ from the source. The tests
+  // and the fixtures are no part of the API.
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "types",
+    "rootDir": "src"
+  },
+  "exclude": ["node_modules", "src/**/*.test.mjs", "src/plugin/fixture"],
+  "extends": "./jsconfig.json",
+  "include": ["src/**/*.mjs"]
+}
