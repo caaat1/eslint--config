@@ -1,0 +1,25 @@
+{
+  // The package's own program: its JavaScript (JSDoc-typed; each file opts
+  // into checking with `// @ts-check`, which keeps the JavaScript of
+  // node_modules unchecked) and the entry config. src/plugin/fixture/ is
+  // the rule tests' input, a program of its own (its tsconfig.json).
+  "compilerOptions": {
+    "allowJs": true,
+    "exactOptionalPropertyTypes": true,
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    // editor/lint use only, never a build: without this, allowJs + no outDir
+    // makes tsserver try to emit each .mjs back onto itself
+    "noEmit": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2023",
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", "src/plugin/fixture"],
+  "include": ["eslint.config.mjs", "src/**/*.mjs"]
+}

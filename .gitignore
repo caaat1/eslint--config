@@ -1,0 +1,38 @@
+# ===== SCRATCH CONVENTIONS =====
+# The house's scratch names, as in its other projects (.gitignore, the
+# tsconfigs and ESLint's ignores each in its own dialect).
+&*
+*.temp
+*.tmp
+-*
+.temp/
+.tmp/
+sandbox/
+scratch/
+temp/
+tmp/
+
+# ===== DEPENDENCIES & LOCKFILE =====
+node_modules/
+# House convention: lockfile not committed (OneDrive-synced solo repos;
+# revisit if the package gains consumers or CI).
+package-lock.json
+
+# ===== CACHE =====
+.eslintcache
+
+# ===== TOOLING RUNTIME =====
+.claude/settings.local.json
+
+# ===== OS DROPPINGS =====
+# Windows
+Desktop.ini
+Thumbs.db
+ehthumbs.db
+# macOS
+.AppleDouble
+.DS_Store
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*

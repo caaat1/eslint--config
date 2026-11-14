@@ -1,0 +1,15 @@
+{
+  // Boundary marker for the plugin/fixture tree (the input files of the
+  // rule tests in (plugin)/): a minimal, standalone program for
+  // RuleTester's type-aware runs. The package's jsconfig.json excludes it,
+  // so these snippets never enter the type-check: they exist purely as
+  // parser and checker input for the rule under test.
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022"
+  },
+  "include": ["**/*.ts"]
+}

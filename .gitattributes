@@ -1,0 +1,4 @@
+# LF in the repository and in every working tree, whatever core.autocrlf
+# says; .editorconfig and .prettierrc agree. Binaries are detected and left
+# alone.
+* text=auto eol=lf

@@ -1,0 +1,57 @@
+{
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/parser": "^8.72.1",
+    "@typescript-eslint/utils": "^8.72.1",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-promise": "^7.3.0",
+    "eslint-plugin-security": "^4.2.1",
+    "eslint-plugin-unicorn": "^79.0.0"
+  },
+  "description": "The house's ESLint configuration as layers: every rule on, each exception with its reason, composed per project with defineConfig's extends.",
+  "devDependencies": {
+    "@types/eslint-plugin-promise": "^7.3.0",
+    "@types/eslint-plugin-security": "^3.0.1",
+    "@types/node": "^24.15.0",
+    "@typescript-eslint/rule-tester": "^8.72.1",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.6",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.mjs",
+    "!src/plugin/fixture"
+  ],
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "typescript"
+  ],
+  "name": "@fibber/eslint-config",
+  "peerDependencies": {
+    "eslint": "^10.14.0",
+    "typescript": "~6.0.3"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caaat1/eslint--config.git"
+  },
+  "scripts": {
+    "lint": "eslint --cache --cache-location .eslintcache --max-warnings 0 .",
+    "test": "node --test \"src/**/*.test.mjs\"",
+    "type-check": "tsc -p jsconfig.json"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
