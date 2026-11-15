@@ -71,10 +71,13 @@ Each of these cost a round once; check for them rather than rediscover them.
   its own `typescript` and `@typescript-eslint/utils`, the project its own, and
   two copies of a library are two types (`no-unsafe-enum-assignment`, plugin
   type errors). The consumer's `.npmrc` holds `install-links=true`.
-- **A stale copy.** After a change in the package, npm keeps the installed
-  copy while the version is the same ("up to date"). Every change of the rule
-  set bumps the version; for a change that doesn't, recycle
-  `node_modules/@fibber/eslint-config` and run `npm install`.
+- **A stale copy.** For a `file:` link npm goes by its lock entry, not by the
+  folder: after any change in the package, a version bump included, it keeps
+  the old copy and the old dependencies ("up to date"; `npm update` too).
+  Recycling `node_modules/@fibber/eslint-config` refreshes the files but not
+  the dependencies. What works (probed): `npm uninstall @fibber/eslint-config`,
+  then `npm install -D "@fibber/eslint-config@file:<path>"`; then
+  `npm ls @fibber/eslint-config` shows the new version and its pins.
 - **One version, one rule set.** The package pins its plugins exactly; caret
   ranges once gave the package repo import-x 4.18.1 (four new rules on) and
   jade 4.17.1 under the same package version. A project's own

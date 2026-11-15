@@ -42,14 +42,15 @@ key condition, see a test fail, restore the file from a copy.
 
 Any change of the rule set (a rule, an option, a layer, a pinned plugin)
 bumps the package's version (`0.<n>.0` while the design settles), so that one
-version means one rule set, and so that npm installs a fresh copy where the
-package is linked. Commit exact files (generated `types/*.d.mts` included
-when they changed), the message saying what changed and why, push.
+version means one rule set. Commit exact files (generated `types/*.d.mts`
+included when they changed), the message saying what changed and why, push.
 
 ## 5. Refresh the consumers
 
-For each consumer on a `file:` link: `npm install` (the new version brings a
-fresh copy; with an unchanged version, recycle
-`node_modules/@fibber/eslint-config` first), lint every tree, fix or decide
+For each consumer on a `file:` link: remove and re-add the package
+(`npm uninstall @fibber/eslint-config`, then
+`npm install -D "@fibber/eslint-config@file:<path>"`; a plain `npm install`
+keeps the old copy, even after a version bump), check `npm ls
+@fibber/eslint-config` shows the new version, lint every tree, fix or decide
 what the change surfaced, commit there. Once the package is tagged: tag each
 version and bump consumers deliberately, one at a time.
