@@ -26,7 +26,9 @@ function isOn(entry) {
 function readRuleMeta(id) {
   const slash = id.lastIndexOf('/')
   if (slash === -1) {
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- ESLint deprecates this registry without naming a successor; it is the only runtime access to a core rule's meta.
+    /* eslint-disable-next-line @typescript-eslint/no-deprecated --
+       ESLint deprecates this registry without naming a successor; it is
+       the only runtime access to a core rule's meta. */
     return builtinRules.get(id)?.meta
   }
   const plugin = plugins.get(id.slice(0, slash))
@@ -45,15 +47,19 @@ function readLayerEntries() {
   )
 }
 
-test('every rule a layer names exists in ESLint or the strict layer’s plugins', () => {
-  for (const { id, layer } of readLayerEntries()) {
-    assert.notEqual(
-      readRuleMeta(id),
-      undefined,
-      `${layer}: ${id}: no such rule`
-    )
+test(
+  'every rule a layer names exists in ESLint or the strict ' +
+    'layer’s plugins',
+  () => {
+    for (const { id, layer } of readLayerEntries()) {
+      assert.notEqual(
+        readRuleMeta(id),
+        undefined,
+        `${layer}: ${id}: no such rule`
+      )
+    }
   }
-})
+)
 
 test('no rule on in a layer is deprecated', () => {
   for (const { entry, id, layer } of readLayerEntries()) {

@@ -7,10 +7,13 @@
  * `import-x/order`'s `pathGroups` and the resolver, one path in, so neither
  * can drift from the other.
  *
- * @param {string} [configFilePath] Absolute path to the tsconfig.json/jsconfig.json governing the linted files.
- * @returns {{ rules: import('eslint').Linter.RulesRecord, settings: NonNullable<import('eslint').Linter.Config['settings']> }}
+ * @param {string} [configFilePath]
+ *   Absolute path to the tsconfig.json/jsconfig.json governing the linted
+ *   files.
+ * @returns {DerivedPluginImportX}
  */
-export function derivePluginImportX(configFilePath?: string): {
+export function derivePluginImportX(configFilePath?: string): DerivedPluginImportX;
+export type DerivedPluginImportX = {
     rules: import("eslint").Linter.RulesRecord;
     settings: NonNullable<import("eslint").Linter.Config["settings"]>;
 };

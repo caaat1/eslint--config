@@ -1,4 +1,5 @@
 // @ts-check
+/** @import { TSESTree } from '@typescript-eslint/utils' */
 import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils'
 import ts from 'typescript'
 
@@ -6,8 +7,8 @@ import { hasPluginClassMemberModifier } from '../plugin/class/member/modifier/ha
 import { readPluginClassMemberName } from '../plugin/class/member/name/read/function.mjs'
 
 /**
- * @typedef {import('@typescript-eslint/utils').TSESTree.ClassDeclaration
- *   | import('@typescript-eslint/utils').TSESTree.ClassExpression
+ * @typedef {TSESTree.ClassDeclaration
+ *   | TSESTree.ClassExpression
  * } ClassNode
  */
 
@@ -37,7 +38,7 @@ export const ruleNoReadonlyWidening = ESLintUtils.RuleCreator.withoutDocs({
     const checker = services.program.getTypeChecker()
 
     /**
-     * @param {import('@typescript-eslint/utils').TSESTree.ClassElement} element
+     * @param {TSESTree.ClassElement} element
      * @param {readonly ts.BaseType[]} baseTypes
      */
     function checkElement(element, baseTypes) {
@@ -82,11 +83,18 @@ export const ruleNoReadonlyWidening = ESLintUtils.RuleCreator.withoutDocs({
     defaultOptions: [],
     docs: {
       description:
-        "Disallow dropping a property's `readonly` relative to what an ancestor class declares. TypeScript does not enforce this itself: a subclass's own declaration governs its member's mutability, whatever the ancestor said, so a redeclaration without `readonly` may reassign, even through a reference typed as the ancestor.",
+        "Disallow dropping a property's `readonly` relative to what an " +
+        'ancestor class declares. TypeScript does not enforce this ' +
+        "itself: a subclass's own declaration governs its member's " +
+        'mutability, whatever the ancestor said, so a redeclaration ' +
+        'without `readonly` may reassign, even through a reference typed ' +
+        'as the ancestor.',
     },
     messages: {
       readonlyDropped:
-        "'{{name}}' is declared `readonly` on ancestor '{{ancestor}}' but not here; keep it `readonly`, or the ancestor's `readonly` is a lie for this subclass.",
+        "'{{name}}' is declared `readonly` on ancestor '{{ancestor}}' " +
+        "but not here; keep it `readonly`, or the ancestor's `readonly` " +
+        'is a lie for this subclass.',
     },
     schema: [],
     type: 'problem',

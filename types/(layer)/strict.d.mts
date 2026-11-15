@@ -13,3 +13,12 @@
  * @type {import('eslint').Linter.Config}
  */
 export const layerStrict: import("eslint").Linter.Config;
+/**
+ * eslint-plugin-security ships no types, so its `configs` would read as
+ * `{}`; this is the shape of the one member read, its recommended set.
+ */
+export type SecurityConfigs = {
+    recommended: {
+        rules: import("eslint").Linter.RulesRecord;
+    };
+};

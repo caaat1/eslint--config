@@ -1,12 +1,15 @@
 // @ts-check
 import ts from 'typescript'
 
+/** @typedef {Record<string, string[]>} PathMap */
+/** @typedef {{ compilerOptions?: { paths?: PathMap } }} ConfigShape */
+
 /**
  * Whether a value read from a tsconfig/jsconfig has the shape read here;
  * TypeScript types the whole file as `any`.
  *
  * @param {unknown} value
- * @returns {value is { compilerOptions?: { paths?: Record<string, string[]> } }}
+ * @returns {value is ConfigShape}
  */
 function isConfig(value) {
   return typeof value === 'object' && value !== null
@@ -20,12 +23,15 @@ function isConfig(value) {
  * JSONC, so it must be read via the TypeScript API rather than a JSON
  * import.
  *
- * @param {string} configFilePath Absolute path to the tsconfig.json/jsconfig.json to read `paths` from.
+ * @param {string} configFilePath
+ *   Absolute path to the tsconfig.json/jsconfig.json to read `paths` from.
  * @returns {{ group: string, pattern: string }[]}
  */
 export function getPluginImportXAliasPathGroups(configFilePath) {
   /** @type {{ config?: unknown }} */
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- TypeScript's own typing of readConfigFile gives `config` as `any`; isConfig narrows it.
+  /* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment --
+     TypeScript's own typing of readConfigFile gives `config` as `any`;
+     isConfig narrows it. */
   const { config } = ts.readConfigFile(configFilePath, (file) =>
     ts.sys.readFile(file)
   )

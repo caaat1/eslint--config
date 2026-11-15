@@ -2,6 +2,12 @@
 import { getPluginImportXAliasPathGroups } from '../alias/pathGroups/get/function.mjs'
 
 /**
+ * @typedef {object} DerivedPluginImportX
+ * @property {import('eslint').Linter.RulesRecord} rules
+ * @property {NonNullable<import('eslint').Linter.Config['settings']>} settings
+ */
+
+/**
  * The options of `import-x/order`: `pathGroups` sort a tree's own path
  * aliases into their own group.
  *
@@ -29,8 +35,10 @@ function readOrderOptions(pathGroups) {
  * `import-x/order`'s `pathGroups` and the resolver, one path in, so neither
  * can drift from the other.
  *
- * @param {string} [configFilePath] Absolute path to the tsconfig.json/jsconfig.json governing the linted files.
- * @returns {{ rules: import('eslint').Linter.RulesRecord, settings: NonNullable<import('eslint').Linter.Config['settings']> }}
+ * @param {string} [configFilePath]
+ *   Absolute path to the tsconfig.json/jsconfig.json governing the linted
+ *   files.
+ * @returns {DerivedPluginImportX}
  */
 export function derivePluginImportX(configFilePath) {
   const pathGroups =

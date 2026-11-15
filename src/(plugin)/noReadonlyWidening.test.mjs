@@ -52,14 +52,20 @@ ruleTester.run('no-readonly-widening', ruleNoReadonlyWidening, {
         },
       ],
       filename: 'readonlyWidening/dropsReadonly.ts',
-      name: 'dropping readonly on an override of an abstract-readonly ancestor member, and of a concrete-readonly ancestor member',
+      name:
+        'dropping readonly on an override of an abstract-readonly ' +
+        'ancestor member, and of a concrete-readonly ancestor member',
     },
   ],
   valid: [
     {
       code: readFixture('readonlyWidening/valid.ts'),
       filename: 'readonlyWidening/valid.ts',
-      name: 'readonly kept on overrides of both an abstract and a concrete ancestor readonly member; a member the ancestor never marked readonly needs no readonly; a member with no ancestor relation needs no readonly',
+      name:
+        'readonly kept on overrides of both an abstract and a concrete ' +
+        'ancestor readonly member; a member the ancestor never marked ' +
+        'readonly needs no readonly; a member with no ancestor relation ' +
+        'needs no readonly',
     },
   ],
 })

@@ -21,7 +21,8 @@ const firstArgument = 2
 /** @param {{ copied: string[], stale: string[] }} result */
 function report({ copied, stale }) {
   process.stdout.write(
-    `Copied ${String(copied.length)} files into ${syncInstalledPath}. Restart the ESLint server in the consumer's editor.\n`
+    `Copied ${String(copied.length)} files into ${syncInstalledPath}. ` +
+      "Restart the ESLint server in the consumer's editor.\n"
   )
   for (const file of stale) {
     process.stdout.write(`  stale in the copy, not deleted: ${file}\n`)

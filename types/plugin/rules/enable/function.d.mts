@@ -3,7 +3,8 @@
  * `{ 'promise/always-return': 'error', … }`. Deprecated rules are left out,
  * as ESLint's own `all` config leaves them out.
  *
- * @param {Record<string, { meta?: { deprecated?: unknown } }>} rules The plugin's `rules` map.
+ * @param {Record<string, { meta?: { deprecated?: unknown } }>} rules
+ *   The plugin's `rules` map.
  * @param {string} pluginName The name the plugin is registered under.
  * @returns {import('eslint').Linter.RulesRecord}
  */

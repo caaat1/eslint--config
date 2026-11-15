@@ -17,6 +17,11 @@ import { layerStrict } from '../../../src/index.mjs'
 
 /** @typedef {import('eslint').Linter.RuleEntry} RuleEntry */
 /** @typedef {Record<string, RuleEntry>} Rules */
+/**
+ * The config ESLint calculates for a file, as far as it is read here.
+ *
+ * @typedef {{ rules?: Rules } | undefined} FileConfig
+ */
 /** @typedef {'differs' | 'lacks' | 'same'} Relation */
 
 const exitUsage = 2
@@ -97,7 +102,9 @@ function compare(project, layer) {
       lists.lacks.push(id)
     } else if (relation === 'differs') {
       lists.differs.push(
-        `${id}\n    layer:   ${JSON.stringify(layerEntry)}\n    project: ${JSON.stringify(projectEntry)}`
+        `${id}\n` +
+          `    layer:   ${JSON.stringify(layerEntry)}\n` +
+          `    project: ${JSON.stringify(projectEntry)}`
       )
     }
   }
@@ -114,7 +121,9 @@ function compare(project, layer) {
  */
 async function readRules(root, file) {
   const require = createRequire(path.join(root, 'package.json'))
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- a module imported by a computed path is untyped, and ESLint's tree drops the parenthesis a JSDoc cast sits on; the cast states its shape.
+  /* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment --
+     a module imported by a computed path is untyped, and ESLint's tree
+     drops the parenthesis a JSDoc cast sits on; the cast states its shape. */
   const eslintModule = /** @type {typeof import('eslint')} */ (
     await import(pathToFileURL(require.resolve('eslint')).href)
   )
@@ -127,14 +136,15 @@ async function readRules(root, file) {
     overrideConfig: [{ ...layerStrict, files: [pattern] }],
     overrideConfigFile: true,
   })
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- ESLint types calculateConfigForFile's result as `any`; the cast states its shape.
-  const [projectConfig, layerConfig] =
-    /** @type {[{ rules?: Rules } | undefined, { rules?: Rules } | undefined]} */ (
-      await Promise.all([
-        projectEslint.calculateConfigForFile(file),
-        layerEslint.calculateConfigForFile(file),
-      ])
-    )
+  /* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment --
+     ESLint types calculateConfigForFile's result as `any`; the cast
+     states its shape. */
+  const [projectConfig, layerConfig] = /** @type {[FileConfig, FileConfig]} */ (
+    await Promise.all([
+      projectEslint.calculateConfigForFile(file),
+      layerEslint.calculateConfigForFile(file),
+    ])
+  )
   return {
     layer: layerConfig?.rules ?? {},
     project: projectConfig?.rules ?? {},

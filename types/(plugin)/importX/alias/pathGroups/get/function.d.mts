@@ -6,10 +6,17 @@
  * JSONC, so it must be read via the TypeScript API rather than a JSON
  * import.
  *
- * @param {string} configFilePath Absolute path to the tsconfig.json/jsconfig.json to read `paths` from.
+ * @param {string} configFilePath
+ *   Absolute path to the tsconfig.json/jsconfig.json to read `paths` from.
  * @returns {{ group: string, pattern: string }[]}
  */
 export function getPluginImportXAliasPathGroups(configFilePath: string): {
     group: string;
     pattern: string;
 }[];
+export type PathMap = Record<string, string[]>;
+export type ConfigShape = {
+    compilerOptions?: {
+        paths?: PathMap;
+    };
+};

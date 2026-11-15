@@ -37,7 +37,9 @@ async function assertSameDependencies(sourceRoot, target) {
   ])
   if (sourceDependencies !== targetDependencies) {
     throw new Error(
-      "the package's dependencies differ from the installed copy's: release it (bump the version, install it by name in the consumer) instead"
+      "the package's dependencies differ from the installed copy's: " +
+        'release it (bump the version, install it by name in the ' +
+        'consumer) instead'
     )
   }
 }

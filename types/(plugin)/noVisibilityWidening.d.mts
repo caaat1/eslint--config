@@ -1,10 +1,11 @@
 export const ruleNoVisibilityWidening: ESLintUtils.RuleModule<"visibilityWidened", never[], unknown, ESLintUtils.RuleListener>;
-export type ClassNode = import("@typescript-eslint/utils").TSESTree.ClassDeclaration | import("@typescript-eslint/utils").TSESTree.ClassExpression;
+export type ClassNode = TSESTree.ClassDeclaration | TSESTree.ClassExpression;
 export type Accessibility = (typeof accessibilities)[number];
 import { ESLintUtils } from '@typescript-eslint/utils';
+import type { TSESTree } from '@typescript-eslint/utils';
 /**
- * @typedef {import('@typescript-eslint/utils').TSESTree.ClassDeclaration
- *   | import('@typescript-eslint/utils').TSESTree.ClassExpression
+ * @typedef {TSESTree.ClassDeclaration
+ *   | TSESTree.ClassExpression
  * } ClassNode
  */
 /** @typedef {(typeof accessibilities)[number]} Accessibility */

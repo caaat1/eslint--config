@@ -51,27 +51,31 @@ async function makeProjects(installedDependencies) {
   return { consumer, installed, source }
 }
 
-test('copies the shipped files into the installed copy, and reports stale ones', async () => {
-  const { consumer, installed, source } = await makeProjects(dependencies)
-  const { copied, stale } = await syncConsumer({
-    consumerRoot: consumer,
-    sourceRoot: source,
-  })
-  assert.equal(
-    await readFile(path.join(installed, 'src/(layer)/strict.mjs'), 'utf8'),
-    'export const edited = true\n'
-  )
-  assert.deepEqual(
-    copied
-      .map((file) => file.split(path.sep).join('/'))
-      .toSorted((left, right) => left.localeCompare(right)),
-    ['src/(layer)/strict.mjs', 'types/(layer)/strict.d.mts']
-  )
-  assert.deepEqual(
-    stale.map((file) => file.split(path.sep).join('/')),
-    ['src/(layer)/removed.mjs']
-  )
-})
+test(
+  'copies the shipped files into the installed copy, and reports ' +
+    'stale ones',
+  async () => {
+    const { consumer, installed, source } = await makeProjects(dependencies)
+    const { copied, stale } = await syncConsumer({
+      consumerRoot: consumer,
+      sourceRoot: source,
+    })
+    assert.equal(
+      await readFile(path.join(installed, 'src/(layer)/strict.mjs'), 'utf8'),
+      'export const edited = true\n'
+    )
+    assert.deepEqual(
+      copied
+        .map((file) => file.split(path.sep).join('/'))
+        .toSorted((left, right) => left.localeCompare(right)),
+      ['src/(layer)/strict.mjs', 'types/(layer)/strict.d.mts']
+    )
+    assert.deepEqual(
+      stale.map((file) => file.split(path.sep).join('/')),
+      ['src/(layer)/removed.mjs']
+    )
+  }
+)
 
 test('refuses when the dependencies differ from the installed copy’s', async () => {
   const { consumer, installed, source } = await makeProjects({

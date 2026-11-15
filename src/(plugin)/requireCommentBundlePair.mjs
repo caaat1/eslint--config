@@ -1,4 +1,5 @@
 // @ts-check
+/** @import { TSESTree } from '@typescript-eslint/utils' */
 import { ESLintUtils } from '@typescript-eslint/utils'
 
 // A named comment opens with `[name]`, anchored to the comment's start (or a
@@ -33,7 +34,7 @@ function isBundleName(word) {
 /**
  * The bundle names a comment opens, one per line at most.
  *
- * @param {import('@typescript-eslint/utils').TSESTree.Comment} comment
+ * @param {TSESTree.Comment} comment
  */
 function readNames(comment) {
   /** @type {Set<string>} */
@@ -52,7 +53,7 @@ export const ruleRequireCommentBundlePair = ESLintUtils.RuleCreator.withoutDocs(
     create(context) {
       return {
         'Program:exit'() {
-          /** @type {Map<string, import('@typescript-eslint/utils').TSESTree.Comment[]>} */
+          /** @type {Map<string, TSESTree.Comment[]>} */
           const bundles = new Map()
           for (const comment of context.sourceCode.getAllComments()) {
             for (const name of readNames(comment)) {
@@ -76,11 +77,16 @@ export const ruleRequireCommentBundlePair = ESLintUtils.RuleCreator.withoutDocs(
       defaultOptions: [],
       docs: {
         description:
-          'Require every comment bundle name to open at least two comments in its file: a bundle is a set of related comments that appear and disappear together, so a lone `[name]` comment is a leftover of a bundle whose siblings were deleted (or a name typo).',
+          'Require every comment bundle name to open at least two ' +
+          'comments in its file: a bundle is a set of related comments ' +
+          'that appear and disappear together, so a lone `[name]` ' +
+          'comment is a leftover of a bundle whose siblings were deleted ' +
+          '(or a name typo).',
       },
       messages: {
         loneBundle:
-          "Comment bundle '{{name}}' opens only this comment; delete it with its removed siblings, or fix the name to match them.",
+          "Comment bundle '{{name}}' opens only this comment; delete it " +
+          'with its removed siblings, or fix the name to match them.',
       },
       schema: [],
       type: 'problem',

@@ -1,5 +1,6 @@
 // @ts-check
-/* eslint-disable import-x/max-dependencies -- the layer composes every plugin it carries */
+/* eslint-disable import-x/max-dependencies --
+   the layer composes every plugin it carries */
 import js from '@eslint/js'
 import typescriptEslint from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
@@ -14,6 +15,15 @@ import { mergePluginConfigRules } from '../plugin/config/rules/merge/function.mj
 import { enablePluginRules } from '../plugin/rules/enable/function.mjs'
 
 import { layerStrictMemberOrder } from './strict/member/order/const.mjs'
+
+/**
+ * eslint-plugin-security ships no types, so its `configs` would read as
+ * `{}`; this is the shape of the one member read, its recommended set.
+ *
+ * @typedef {{
+ *   recommended: { rules: import('eslint').Linter.RulesRecord }
+ * }} SecurityConfigs
+ */
 
 /**
  * Every rule on; the strictness is opt-out, and what follows this record
@@ -32,9 +42,7 @@ const everyRule = {
   // unicorn's recommended set: its `all` holds rules its own author marks
   // not recommended. security's recommended set is its whole set.
   ...unicorn.configs.recommended.rules,
-  .../** @type {{ recommended: { rules: import('eslint').Linter.RulesRecord } } } */ (
-    security.configs
-  ).recommended.rules,
+  .../** @type {SecurityConfigs} */ (security.configs).recommended.rules,
   // Every promise and import-x rule.
   ...enablePluginRules(promise.rules, 'promise'),
   ...enablePluginRules(importX.rules, 'import-x'),
@@ -165,7 +173,8 @@ const configured = {
     'error',
     {
       message:
-        'for..in walks the prototype chain too; Object.keys/entries/values say what they walk.',
+        'for..in walks the prototype chain too; ' +
+        'Object.keys/entries/values say what they walk.',
       selector: 'ForInStatement',
     },
   ],
@@ -233,7 +242,8 @@ const configured = {
       selector: ['objectLiteralMethod', 'objectLiteralProperty'],
     },
     {
-      // eslint-disable-next-line unicorn/no-null -- the rule's own option: `null` means no format check.
+      /* eslint-disable-next-line unicorn/no-null --
+         the rule's own option: `null` means no format check */
       format: null,
       modifiers: ['requiresQuotes'],
       selector: ['objectLiteralMethod', 'objectLiteralProperty'],

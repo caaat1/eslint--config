@@ -1,4 +1,5 @@
 // @ts-check
+/** @import { TSESTree } from '@typescript-eslint/utils' */
 import { ESLintUtils } from '@typescript-eslint/utils'
 import ts from 'typescript'
 
@@ -8,8 +9,8 @@ import { hasPluginClassMemberModifier } from '../plugin/class/member/modifier/ha
 import { readPluginClassMemberName } from '../plugin/class/member/name/read/function.mjs'
 
 /**
- * @typedef {import('@typescript-eslint/utils').TSESTree.ClassDeclaration
- *   | import('@typescript-eslint/utils').TSESTree.ClassExpression
+ * @typedef {TSESTree.ClassDeclaration
+ *   | TSESTree.ClassExpression
  * } ClassNode
  */
 /** @typedef {(typeof accessibilities)[number]} Accessibility */
@@ -74,7 +75,11 @@ function readStaticBaseTypes(checker, classDecl) {
  * How a member widens the narrowest accessibility its ancestors declare,
  * if it does.
  *
- * @param {{ baseTypes: readonly ts.Type[], member: ts.Node, name: string }} subject
+ * @param {{
+ *   baseTypes: readonly ts.Type[]
+ *   member: ts.Node
+ *   name: string
+ * }} subject
  * @returns {{ base: Accessibility, child: Accessibility } | undefined}
  */
 function findWidening({ baseTypes, member, name }) {
@@ -91,8 +96,11 @@ export const ruleNoVisibilityWidening = ESLintUtils.RuleCreator.withoutDocs({
     const checker = services.program.getTypeChecker()
 
     /**
-     * @param {import('@typescript-eslint/utils').TSESTree.ClassElement} element
-     * @param {{ instance: readonly ts.Type[], static: readonly ts.Type[] }} baseTypes
+     * @param {TSESTree.ClassElement} element
+     * @param {{
+     *   instance: readonly ts.Type[]
+     *   static: readonly ts.Type[]
+     * }} baseTypes
      */
     function checkElement(element, baseTypes) {
       if (!isPluginClassElementMember(element)) {
@@ -136,11 +144,13 @@ export const ruleNoVisibilityWidening = ESLintUtils.RuleCreator.withoutDocs({
     defaultOptions: [],
     docs: {
       description:
-        "Disallow widening a member's visibility beyond what an ancestor class declares, for instance and static members alike.",
+        "Disallow widening a member's visibility beyond what an " +
+        'ancestor class declares, for instance and static members alike.',
     },
     messages: {
       visibilityWidened:
-        "'{{name}}' widens visibility from '{{base}}' (an ancestor's) to '{{child}}'; keep it '{{base}}'.",
+        "'{{name}}' widens visibility from '{{base}}' (an ancestor's) " +
+        "to '{{child}}'; keep it '{{base}}'.",
     },
     schema: [],
     type: 'problem',

@@ -61,14 +61,20 @@ ruleTester.run('no-visibility-widening', ruleNoVisibilityWidening, {
         },
       ],
       filename: 'noVisibilityWidening/widensVisibility.ts',
-      name: 'widening a protected ancestor member to public on override: an instance member, a static, and a static inherited through a middle class',
+      name:
+        'widening a protected ancestor member to public on override: an ' +
+        'instance member, a static, and a static inherited through a ' +
+        'middle class',
     },
   ],
   valid: [
     {
       code: readFixture('noVisibilityWidening/valid.ts'),
       filename: 'noVisibilityWidening/valid.ts',
-      name: 'visibility kept the same as the ancestor on override, static or not; a static never matches a same-named instance member; a member with no ancestor relation needs no match',
+      name:
+        'visibility kept the same as the ancestor on override, static or ' +
+        'not; a static never matches a same-named instance member; a ' +
+        'member with no ancestor relation needs no match',
     },
   ],
 })
