@@ -13,6 +13,8 @@ import { pluginFibber } from '../(plugin)/index.mjs'
 import { mergePluginConfigRules } from '../plugin/config/rules/merge/function.mjs'
 import { enablePluginRules } from '../plugin/rules/enable/function.mjs'
 
+import { layerStrictMemberOrder } from './strict/member/order/const.mjs'
+
 /**
  * Every rule on; the strictness is opt-out, and what follows this record
  * turns off or configures only what has a reason. The plugins' sets come
@@ -92,10 +94,6 @@ const off = {
   // Subsumed: explicit-function-return-type (allowExpressions false) covers
   // every function, noImplicitAny every parameter.
   '@typescript-eslint/explicit-module-boundary-types': 'off',
-  // The house orders a class's members by concern: a field beside the method
-  // that reads it, a creator above the fields it uses. No fixed order
-  // (fields, then constructor, then methods) expresses that.
-  '@typescript-eslint/member-ordering': 'off',
   // Platform types are mutable by nature (DOM nodes, Map, Date): a
   // `Readonly<…>` parameter would lie about what the function may do with
   // it.
@@ -124,7 +122,9 @@ const off = {
   'promise/no-native': 'off',
 
   // unicorn
-  // Members are ordered by concern; see @typescript-eslint/member-ordering.
+  // A duplicate of @typescript-eslint/member-ordering, which takes the
+  // house's own order (strict/member/order/const.mjs); two rules on one
+  // concern would report every misplacement twice.
   'unicorn/consistent-class-member-order': 'off',
   // Names are governed by the house's path grammar and read by hand;
   // `ctor`, `param`, `dir` are house words, not this dictionary's.
@@ -202,6 +202,12 @@ const configured = {
   '@typescript-eslint/explicit-member-accessibility': [
     'error',
     { accessibility: 'no-public' },
+  ],
+  // The house's member order (the user, 2026-11-15): typescript-eslint's
+  // default as the starting set, written out to be reshaped.
+  '@typescript-eslint/member-ordering': [
+    'error',
+    { default: { memberTypes: [...layerStrictMemberOrder] } },
   ],
   // The defaults, plus the house's type parameters (`T_` and a PascalCase
   // name: T_Node, T_XdomCharacterDataNode); and an object literal's keys,
