@@ -42,6 +42,9 @@
     "typescript"
   ],
   "name": "@fibber/eslint-config",
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
   "peerDependencies": {
     "eslint": "^10.14.0",
     "typescript": "~6.0.3"
