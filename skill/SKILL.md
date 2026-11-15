@@ -6,7 +6,7 @@ description: Set up, migrate, upgrade or change ESLint in Konstantin's projects 
 # ESLint config
 
 The house's ESLint suite is the npm package **`@fibber/eslint-config`**: local
-folder `creative/coding/eslint/config/`, repo `caaat1/eslint--config`
+folder `creative/coding/eslint/(config)/fibber/`, repo `caaat1/eslint--config`
 (private). This skill lives in that repo's `skill/` folder, so its
 instructions and the package's API change in the same commit. When they
 disagree, the package's source and `README.md` win; fix the skill.

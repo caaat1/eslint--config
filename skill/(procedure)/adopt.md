@@ -15,7 +15,7 @@ before writing config; it is the design.
 ## 2. Install
 
 - During the package's design phase (now): `"@fibber/eslint-config":
-"file:<relative path to creative/coding/eslint/config>"` in
+"file:<relative path to creative/coding/eslint/(config)/fibber>"` in
   devDependencies, and an `.npmrc` beside package.json:
 
   ```ini

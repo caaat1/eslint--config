@@ -1,6 +1,6 @@
 # Change: the package itself
 
-Work in `creative/coding/eslint/config/`. A change here reaches every
+Work in `creative/coding/eslint/(config)/fibber/`. A change here reaches every
 consumer, so it needs the user's agreement first unless it only fixes a
 defect.
 
