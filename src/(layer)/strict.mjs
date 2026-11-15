@@ -80,9 +80,6 @@ const off = {
   'no-undefined': 'off',
 
   // typescript-eslint
-  // A hook exists to be overridden; whether one implementation happens to
-  // use `this` says nothing about its place.
-  '@typescript-eslint/class-methods-use-this': 'off',
   // The house's programs set noImplicitReturns, which checks the same with
   // the types in hand; and a bare `return` in a function returning `T |
   // undefined`, which this rule rejects, is what unicorn/no-useless-undefined
