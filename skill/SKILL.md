@@ -81,8 +81,8 @@ Each of these cost a round once; check for them rather than rediscover them.
 @fibber/eslint-config` shows the new version and its pins. On Windows the
   uninstall can fail with EBUSY while the editor's ESLint server holds a
   native binary open (unrs-resolver's); npm rolls it back, so stop the
-  server ("ESLint: Restart ESLint Server" while npm runs is not enough: close
-  the editor's window or disable the extension) or bump the version.
+  server first (closing the project's editor window releases it; whether a
+  server restart does is untested) or bump the version.
 - **One version, one rule set.** The package pins its plugins exactly; caret
   ranges once gave the package repo import-x 4.18.1 (four new rules on) and
   jade 4.17.1 under the same package version. A project's own
