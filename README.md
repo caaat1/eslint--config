@@ -51,5 +51,12 @@ export default defineConfig([
 ## Upgrades
 
 The strictness is opt-out: a new version of a plugin brings its new rules
-on, and a new version of this package may too. Pin the version, read the
-changelog.
+on. So the package pins its plugins exactly, and a version of the package
+means one rule set wherever it is installed; new rules arrive only with a
+new version of the package, which a project takes deliberately. Pin the
+package's version, read the changelog.
+
+A project that imports typescript-eslint itself (its own rules, their tests)
+pins `@typescript-eslint/parser`, `@typescript-eslint/utils` and
+`@typescript-eslint/rule-tester` to the version this package pins, so npm
+installs one copy: two copies of a library are two types.

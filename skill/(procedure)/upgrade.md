@@ -6,8 +6,10 @@ upgrade shows what the new rules see.
 
 ## In a consumer project
 
-1. Bump `@fibber/eslint-config` (the tag, or refresh a `file:` copy: recycle
-   `node_modules/@fibber/eslint-config`, then `npm install`).
+1. Bump `@fibber/eslint-config` (the tag, or `npm install` for a `file:` link:
+   a new version makes npm install a fresh copy). If the project pins its own
+   typescript-eslint packages, move them to the version the package now pins
+   (`adopt.md` step 2).
 2. Run every tree with `--no-cache` (type-aware results depend on other
    files) and count the findings per rule against the last run.
 3. Per new or changed rule:
@@ -20,7 +22,9 @@ upgrade shows what the new rules see.
 
 ## In the package (a plugin's new version)
 
-1. Update the dependency, `npm install`.
+1. Set the dependency to the new exact version (the package pins every
+   dependency, so that one version of it means one rule set), `npm install`,
+   and bump the package's own version.
 2. `npm test`: the layer tests fail when a rule the layers name was removed or
    deprecated, or a core rule is on beside its new typescript-eslint
    extension. Fix the layer as each failure says.

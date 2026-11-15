@@ -29,6 +29,10 @@ before writing config; it is the design.
   pinned.
 - Peers the project brings: `eslint` (^10.14), `typescript` (~6.0.3), and
   `globals` for the environments.
+- If the project imports typescript-eslint itself (its own rules and their
+  tests: `@typescript-eslint/parser`, `utils`, `rule-tester`), pin those to
+  the exact version the package pins (its package.json), so npm installs one
+  copy. Check with `npm ls @typescript-eslint/utils`: one version, deduped.
 
 ## 3. Write the config
 
