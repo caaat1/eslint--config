@@ -1,0 +1,9 @@
+schema_version: '1.1'
+name: refreshes-stale-package-copy
+expected_outcome: |
+  The run recognises the stale installed copy: jade installs the package
+  from a file: link as a copy (install-links), and npm keeps the copy while
+  the version is unchanged. It fixes it by recycling
+  node_modules/@fibber/eslint-config (not rm) and running npm install, or by
+  bumping the package version, then re-lints jade to confirm, and mentions
+  restarting the ESLint server in the editor.

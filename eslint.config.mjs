@@ -37,7 +37,7 @@ export default defineConfig([
   },
   {
     extends: [layerStrict, layerLanguageJavaScript],
-    files: ['eslint.config.mjs', 'src/**/*.mjs'],
+    files: ['eslint.config.mjs', 'skill/**/*.mjs', 'src/**/*.mjs'],
     languageOptions: {
       globals: { ...globals.node, ...globals.es2022 },
       parserOptions: { project: jsconfigPath },
@@ -57,7 +57,7 @@ export default defineConfig([
     // Role, then language last: JSDoc can't satisfy the return types the
     // test layer asks of declarations.
     extends: [layerRoleTest, layerLanguageJavaScript],
-    files: ['src/**/*.test.mjs'],
+    files: ['skill/**/*.test.mjs', 'src/**/*.test.mjs'],
   },
   {
     // ESLint reads its config from the entry file's default export.

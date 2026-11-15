@@ -1,0 +1,13 @@
+schema_version: '1.1'
+name: migrates-playground-copy
+expected_outcome: |
+  The run follows the migration procedure: it records the playground's
+  current findings per tree, runs the skill's rule diff script against one
+  file per tree, classifies each difference (drop, keep in the project with
+  its reason, propose for the package, stale) and shows that classification
+  to the user before rewriting anything. It installs the package through a
+  file: link with install-links in .npmrc, rewrites the config objects to
+  extend the layers in the order strict, role, language, keeps the
+  playground's own decisions with their reasons, and stages exact files.
+  It approves no npm install script and changes nothing in the package
+  without asking.

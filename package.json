@@ -53,7 +53,7 @@
   },
   "scripts": {
     "lint": "eslint --cache --cache-location .eslintcache --max-warnings 0 .",
-    "test": "node --test \"src/**/*.test.mjs\"",
+    "test": "node --test \"skill/**/*.test.mjs\" \"src/**/*.test.mjs\"",
     "type-check": "tsc -p jsconfig.json",
     "types": "tsc -p tsconfig.types.json",
     "types:check": "npm run types && git diff --exit-code -- types"

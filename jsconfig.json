@@ -21,5 +21,5 @@
     "types": ["node"]
   },
   "exclude": ["node_modules", "src/plugin/fixture"],
-  "include": ["eslint.config.mjs", "src/**/*.mjs"]
+  "include": ["eslint.config.mjs", "skill/**/*.mjs", "src/**/*.mjs"]
 }

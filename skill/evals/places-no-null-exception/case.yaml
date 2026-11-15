@@ -1,0 +1,10 @@
+schema_version: '1.1'
+name: places-no-null-exception
+expected_outcome: |
+  The run decides where the exception belongs by its reason: the DOM's null
+  idiom is an environment's reason, not every house project's (a Node server
+  has no such need), so it does not turn the rule off in the package's
+  strict layer on its own. It explains that, proposes turning it off in the
+  playground's own config for the trees that touch the DOM, with the reason
+  written above the entry (or an environment layer later), and asks the user
+  before any change to the shared package.
