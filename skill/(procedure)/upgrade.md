@@ -6,11 +6,11 @@ upgrade shows what the new rules see.
 
 ## In a consumer project
 
-1. Bump `@fibber/eslint-config`: the tag; or, for a `file:` link, remove and
-   re-add it (`npm uninstall @fibber/eslint-config`, then
-   `npm install -D "@fibber/eslint-config@file:<path>"`), since npm keeps a
-   linked copy and its dependencies by the lock entry (SKILL.md, "A stale
-   copy"). If the project pins its own typescript-eslint packages, move them
+1. Bump `@fibber/eslint-config`: the tag; or, for a `file:` link, name it:
+   `npm install -D "@fibber/eslint-config@file:<path>"` (npm keeps a linked
+   copy and its dependencies by the lock entry, so a bare `npm install`
+   doesn't refresh it: SKILL.md, "A stale copy"). If the project pins its own
+   typescript-eslint packages, move them
    to the version the package now pins (`adopt.md` step 2); `npm ls
 @typescript-eslint/utils` then shows one version, deduped.
 2. Run every tree with `--no-cache` (type-aware results depend on other

@@ -72,12 +72,17 @@ Each of these cost a round once; check for them rather than rediscover them.
   two copies of a library are two types (`no-unsafe-enum-assignment`, plugin
   type errors). The consumer's `.npmrc` holds `install-links=true`.
 - **A stale copy.** For a `file:` link npm goes by its lock entry, not by the
-  folder: after any change in the package, a version bump included, it keeps
-  the old copy and the old dependencies ("up to date"; `npm update` too).
-  Recycling `node_modules/@fibber/eslint-config` refreshes the files but not
-  the dependencies. What works (probed): `npm uninstall @fibber/eslint-config`,
-  then `npm install -D "@fibber/eslint-config@file:<path>"`; then
-  `npm ls @fibber/eslint-config` shows the new version and its pins.
+  folder: a bare `npm install` (and `npm update`) keeps the old copy and its
+  old dependencies, even after a version bump; recycling
+  `node_modules/@fibber/eslint-config` refreshes the files but not the
+  dependencies. What works (probed): after a version bump, naming the
+  package, `npm install -D "@fibber/eslint-config@file:<path>"`; without a
+  bump, `npm uninstall @fibber/eslint-config` first. Then `npm ls
+@fibber/eslint-config` shows the new version and its pins. On Windows the
+  uninstall can fail with EBUSY while the editor's ESLint server holds a
+  native binary open (unrs-resolver's); npm rolls it back, so stop the
+  server ("ESLint: Restart ESLint Server" while npm runs is not enough: close
+  the editor's window or disable the extension) or bump the version.
 - **One version, one rule set.** The package pins its plugins exactly; caret
   ranges once gave the package repo import-x 4.18.1 (four new rules on) and
   jade 4.17.1 under the same package version. A project's own

@@ -47,10 +47,10 @@ included when they changed), the message saying what changed and why, push.
 
 ## 5. Refresh the consumers
 
-For each consumer on a `file:` link: remove and re-add the package
-(`npm uninstall @fibber/eslint-config`, then
-`npm install -D "@fibber/eslint-config@file:<path>"`; a plain `npm install`
-keeps the old copy, even after a version bump), check `npm ls
+For each consumer on a `file:` link: `npm install -D
+"@fibber/eslint-config@file:<path>"`, naming the package (a bare `npm
+install` keeps the old copy even after a version bump; without a bump,
+uninstall it first: SKILL.md, "A stale copy"), check `npm ls
 @fibber/eslint-config` shows the new version, lint every tree, fix or decide
 what the change surfaced, commit there. Once the package is tagged: tag each
 version and bump consumers deliberately, one at a time.
