@@ -53,6 +53,7 @@
   },
   "scripts": {
     "lint": "eslint --cache --cache-location .eslintcache --max-warnings 0 .",
+    "sync": "node skill/script/consumer/sync.mjs",
     "test": "node --test \"skill/**/*.test.mjs\" \"src/**/*.test.mjs\"",
     "type-check": "tsc -p jsconfig.json",
     "types": "tsc -p tsconfig.types.json",

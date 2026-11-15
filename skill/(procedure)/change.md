@@ -38,6 +38,22 @@ npm run types && npm run types:check   # after any change of the API's types
 Each check `|| exit 1`. A new rule or helper also gets a control: break its
 key condition, see a test fail, restore the file from a copy.
 
+## 3½. Try it on a consumer before releasing
+
+While an edit is still being shaped (the member order, a rule's options),
+see it on a consumer without a release:
+
+```sh
+npm run sync -- <consumer root>   # in the package, e.g. ../../xDom/jade-loom
+```
+
+It copies the package's `src/` and `types/` into the consumer's installed
+copy (tests and fixtures left out), then the user runs "ESLint: Restart
+ESLint Server" in the consumer's window. It refuses when the package's
+dependencies differ from the copy's (a release is needed then), and reports
+files only the copy has without deleting them. Release (steps 4 and 5) once
+the edit settles.
+
 ## 4. Version and commit
 
 Any change of the rule set (a rule, an option, a layer, a pinned plugin)

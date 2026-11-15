@@ -60,6 +60,12 @@ export default defineConfig([
     files: ['skill/**/*.test.mjs', 'src/**/*.test.mjs'],
   },
   {
+    // The skill's scripts take their paths from the caller, by design: the
+    // project to compare or to sync is the argument.
+    files: ['skill/script/**/*.mjs'],
+    rules: { 'security/detect-non-literal-fs-filename': 'off' },
+  },
+  {
     // ESLint reads its config from the entry file's default export.
     files: ['eslint.config.mjs'],
     rules: { 'import-x/no-default-export': 'off' },

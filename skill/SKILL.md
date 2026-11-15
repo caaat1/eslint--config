@@ -82,7 +82,9 @@ Each of these cost a round once; check for them rather than rediscover them.
   uninstall can fail with EBUSY while the editor's ESLint server holds a
   native binary open (unrs-resolver's); npm rolls it back, so stop the
   server first (likely by closing the project's editor window; untested, as
-  is a server restart) or bump the version.
+  is a server restart) or bump the version. To try an edit before releasing
+  it, `npm run sync -- <consumer root>` in the package copies its files into
+  the consumer's copy (`(procedure)/change.md`, step 3½).
 - **One version, one rule set.** The package pins its plugins exactly; caret
   ranges once gave the package repo import-x 4.18.1 (four new rules on) and
   jade 4.17.1 under the same package version. A project's own
